@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Звук запаха</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        .container {
+            margin-top: 10vh;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 2.5em;
+            color: #f00;
+            text-shadow: 0 0 10px #f00;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        p {
+            font-size: 1.2em;
+            margin: 20px 0;
+        }
+        button {
+            background-color: #333;
+            color: #0f0;
+            border: 2px solid #0f0;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            margin: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+        }
+        button:hover {
+            background-color: #000;
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.7);
+            color: #f00;
+        }
+        .warning {
+            color: #ff0;
+            font-weight: bold;
+            margin: 30px;
+            font-size: 1.3em;
+        }
+        .shrimp {
+            width: 150px;
+            animation: float 3s infinite ease-in-out;
+        }
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="https://i.imgur.com/8k3ZbYd.png" alt="Тухлая креветка" class="shrimp">
+        <h1>🔊 СЛЫШИТЕ ЛИ ВЫ ЭТО?</h1>
+        <p>Вы сканировали QR-код, активировавший <br><strong>биологический протокол "Креветка-зомби"</strong></p>
+
+        <button onclick="playSound()">▶ Воспроизвести звук запаха</button>
+        <p id="sound-note" style="color:#aaa; font-size:0.9em;"></p>
+
+        <div class="warning">
+            ⚠️ Уровень H₂S: <span style="color:#f00">КРИТИЧЕСКИЙ</span><br>
+            Оставайтесь на месте. Эвакуация невозможна.
+        </div>
+
+        <button onclick="location.href='https://t.me/tubaumoscow'">📞 Вызвать ТУБАУ (официальный чат)</button>
+        <button onclick="quiz()">📝 Пройти тест: Сколько дней ваш обед уже мёртв?</button>
+    </div>
+
+    <script>
+        function playSound() {
+            const note = document.getElementById("sound-note");
+            note.innerHTML = "Воспроизведение...<br>...";
+            setTimeout(() => {
+                note.innerHTML += "<br>..<br>.<br><br>Оно... дышит...";
+                setTimeout(() => {
+                    const audio = new Audio("https://assets.mixkit.co/sfx/preview/mixkit-ominous-drone-2397.mp3");
+                    audio.volume = 0.3;
+                    audio.play();
+                }, 1000);
+            }, 1000);
+        }
+
+        function quiz() {
+            alert("Тест: Сколько дней ваш обед уже мёртв?\n\nВарианты:\n- 1 день: ещё свежий, но подозрительный\n- 3 дня: начало мутации\n- 5+ дней: это уже не обед, это колония\n\nВаш случай: ⚠️ вне шкалы");
+        }
+    </script>
+</body>
+</html>
